@@ -5,6 +5,7 @@ import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
+import com.facebook.react.uimanager.ViewManager
 
 /**
  * TurboModule-aware package. Extends [BaseReactPackage] and reports all
@@ -16,9 +17,15 @@ class RNPlaytimeSdkPackage : BaseReactPackage() {
         return when (name) {
             RNPlaytimeSdkModule.NAME -> RNPlaytimeSdkModule(reactContext)
             RNPlaytimeStudio.NAME -> RNPlaytimeStudio(reactContext)
-            RNPlaytimeProtection.NAME -> RNPlaytimeProtection(reactContext)
+            RNPlaytimeShelf.NAME -> RNPlaytimeShelf(reactContext)
             else -> null
         }
+    }
+
+    override fun createViewManagers(
+        reactContext: ReactApplicationContext
+    ): List<ViewManager<in Nothing, in Nothing>> {
+        return listOf(PlaytimeShelfViewManager())
     }
 
     override fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
@@ -41,9 +48,9 @@ class RNPlaytimeSdkPackage : BaseReactPackage() {
                     false,
                     isTurboModule
                 ),
-                RNPlaytimeProtection.NAME to ReactModuleInfo(
-                    RNPlaytimeProtection.NAME,
-                    RNPlaytimeProtection.NAME,
+                RNPlaytimeShelf.NAME to ReactModuleInfo(
+                    RNPlaytimeShelf.NAME,
+                    RNPlaytimeShelf.NAME,
                     false,
                     false,
                     false,
