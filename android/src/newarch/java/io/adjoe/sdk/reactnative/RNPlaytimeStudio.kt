@@ -36,17 +36,11 @@ class RNPlaytimeStudio(
     override fun openChatbot(campaignMap: ReadableMap?, promise: Promise) =
         implementation.openChatbot(campaignMap, promise)
 
-    override fun resetRewardsConnect(promise: Promise) =
-        implementation.resetRewardsConnect(promise)
-
     override fun executeCampaignImpression(campaignMap: ReadableMap?, impressionType: Double, promise: Promise) =
         implementation.executeCampaignImpression(campaignMap, impressionType, promise)
 
     override fun executeOfferImpression(token: String, appID: String, promise: Promise) =
         implementation.executeOfferImpression(token, appID, promise)
-
-    override fun registerRewardsConnect(promise: Promise) =
-        implementation.registerRewardsConnect(promise)
 
     override fun showCampaignDetails(campaignMap: ReadableMap?, promise: Promise) =
         implementation.showCampaignDetails(campaignMap, promise)

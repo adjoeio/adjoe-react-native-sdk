@@ -74,14 +74,6 @@ const PlaytimeStudio = {
     return wrapPlaytimePromise(PlaytimeStudioSpec.showPermissionsPrompt());
   },
 
-  registerRewardsConnect: function() {
-    return wrapPlaytimePromise(PlaytimeStudioSpec.registerRewardsConnect());
-  },
-
-  resetRewardsConnect: function() {
-    return wrapPlaytimePromise(PlaytimeStudioSpec.resetRewardsConnect());
-  },
-
   executeCampaignImpression: function(campaign, impressionType) {
     return wrapPlaytimePromise(PlaytimeStudioSpec.executeCampaignImpression(campaign, impressionType));
   },

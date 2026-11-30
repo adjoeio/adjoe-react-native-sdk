@@ -10,8 +10,8 @@
   "keywords": [
     "react-native"
   ],
-  "author": "",
-  "license": "",
+  "author": "adjoe GmbH <support@adjoe.atlassian.net>",
+  "license": "UNLICENSED",
   "peerDependencies": {
     "react": "*",
     "react-native": ">=0.76.0"
@@ -35,5 +35,8 @@
         "PlaytimeShelfView": "RNPlaytimeShelfView"
       }
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

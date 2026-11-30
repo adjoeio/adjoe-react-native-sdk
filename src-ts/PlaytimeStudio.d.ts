@@ -741,13 +741,6 @@ declare namespace _default {
     function openChatbot(campaign?: PlaytimeCampaign | null): Promise<void>;
 
     /**
-     * Use this method to reset rewards connect
-     *
-     * Supported on both Android and iOS.
-     */
-    function resetRewardsConnect(): Promise<void>;
-
-    /**
      * Execute an impression request for the given campaign.
      * This method tracks view execution locally and ensures only one view tracking request
      * is sent to the backend per campaign within a 30-minute window.
@@ -768,20 +761,6 @@ declare namespace _default {
      * @param appID App ID of the campaign.
      */
     function executeOfferImpression(token: string, appID: string): Promise<void>;
-
-    /**
-     * Register the user with Playtime. The RewardsConnect sheet will be displayed to the user and, on pressing Connect, the following
-     * scenarios are possible:
-     * 1. If the user is not registered with Playtime, the user will be prompted to register a new passkey. This passkey will be stored on
-     * the user’s device (and may be synced to iCloud) and associated with the user’s Adjoe account.
-     * 2. If the user is already registered with Playtime, but the SDK is not aware of it (e.g. when the app was deleted and reinstalled),
-     * the user will be prompted to log in with the passkey stored on the device. If the passkey is not present, the will be prompted to
-     * register a new passkey.
-     * 3. The user has either registered the passkey or logged in successfully. Any subsequent call will return without error.
-     *
-     * Supported on both Android and iOS.
-     */
-    function registerRewardsConnect(): Promise<void>;
 
     /**
      * Use this method to deeplink campaign details.

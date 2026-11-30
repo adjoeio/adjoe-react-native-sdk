@@ -46,20 +46,12 @@ class RNPlaytimeStudio(
         implementation.openChatbot(campaignMap, promise)
 
     @ReactMethod
-    fun resetRewardsConnect(promise: Promise) =
-        implementation.resetRewardsConnect(promise)
-
-    @ReactMethod
     fun executeCampaignImpression(campaignMap: ReadableMap?, impressionType: Double, promise: Promise) =
         implementation.executeCampaignImpression(campaignMap, impressionType, promise)
 
     @ReactMethod
     fun executeOfferImpression(token: String, appID: String, promise: Promise) =
         implementation.executeOfferImpression(token, appID, promise)
-
-    @ReactMethod
-    fun registerRewardsConnect(promise: Promise) =
-        implementation.registerRewardsConnect(promise)
 
     @ReactMethod
     fun showCampaignDetails(campaignMap: ReadableMap?, promise: Promise) =

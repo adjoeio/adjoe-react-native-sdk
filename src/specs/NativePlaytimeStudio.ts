@@ -10,10 +10,8 @@ export interface Spec extends TurboModule {
   openInStore(campaign: UnsafeObject, useInlineInstall: boolean): Promise<void>;
   openInstalledCampaign(campaign: UnsafeObject): Promise<void>;
   openChatbot(campaign: UnsafeObject | null): Promise<void>;
-  resetRewardsConnect(): Promise<void>;
   executeCampaignImpression(campaign: UnsafeObject, impressionType: number): Promise<void>;
   executeOfferImpression(token: string, appID: string): Promise<void>;
-  registerRewardsConnect(): Promise<void>;
   showCampaignDetails(campaign: UnsafeObject): Promise<void>;
   showOfferDetails(token: string, appID: string): Promise<void>;
   showInstalledCampaigns(): Promise<void>;

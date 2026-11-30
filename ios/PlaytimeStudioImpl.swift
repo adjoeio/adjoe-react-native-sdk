@@ -154,18 +154,6 @@ import PlaytimeSDK
     }
   }
 
-  @objc public func resetRewardsConnect(_ resolve: @escaping RCTPromiseResolveBlock,
-                                        reject: @escaping RCTPromiseRejectBlock) {
-    Task {
-      do {
-        try await PlaytimeStudio.resetRewardsConnect()
-        resolve(nil)
-      } catch {
-        ErrorsUtil.reject(reject, context: "Error resetting rewards connect", error)
-      }
-    }
-  }
-
   @objc public func executeCampaignImpression(_ campaignDictionary: NSDictionary,
                                               impressionType: Double,
                                               resolve: @escaping RCTPromiseResolveBlock,
@@ -201,18 +189,6 @@ import PlaytimeSDK
         resolve(nil)
       } catch {
         ErrorsUtil.reject(reject, context: "Error executing offer impression", error)
-      }
-    }
-  }
-
-  @objc public func registerRewardsConnect(_ resolve: @escaping RCTPromiseResolveBlock,
-                                           reject: @escaping RCTPromiseRejectBlock) {
-    Task {
-      do {
-        try await PlaytimeStudio.registerRewardsConnect()
-        resolve(nil)
-      } catch {
-        ErrorsUtil.reject(reject, context: "Error registering for rewards connect", error)
       }
     }
   }

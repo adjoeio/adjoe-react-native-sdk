@@ -17,8 +17,6 @@ import io.adjoe.sdk.studio.PlaytimeExecuteImpressionListener
 import io.adjoe.sdk.studio.PlaytimePermissionsListener
 import io.adjoe.sdk.studio.PlaytimeTosListener
 import io.adjoe.sdk.studio.TosConsentAction
-import io.adjoe.sdk.connect.RewardsConnectRegistrationListener
-import io.adjoe.sdk.connect.RewardsConnectResetListener
 import io.adjoe.sdk.PlaytimeException
 import io.adjoe.sdk.studio.PlaytimeStudio
 
@@ -141,18 +139,6 @@ class PlaytimeStudioImpl(
         }
     }
 
-    fun resetRewardsConnect(promise: Promise) {
-        PlaytimeStudio.resetRewardsConnect(object : RewardsConnectResetListener {
-            override fun onSuccess() {
-                promise.resolve(null)
-            }
-
-            override fun onFailure(registrationError: PlaytimeException) {
-                ErrorsUtil.reject(promise, ErrorsUtil.toPlaytimeException(registrationError))
-            }
-        })
-    }
-
     fun executeCampaignImpression(campaignMap: ReadableMap?, impressionType: Double, promise: Promise) {
         val cacheKey = cacheKeyOf(campaignMap)
         val campaign = cacheKey?.let { cache[it] }
@@ -201,23 +187,6 @@ class PlaytimeStudioImpl(
                 )
             }
         })
-    }
-
-    fun registerRewardsConnect(promise: Promise) {
-        val activity = reactContext.getCurrentActivity()
-        if (activity != null) {
-            PlaytimeStudio.registerRewardsConnect(activity, object : RewardsConnectRegistrationListener {
-                override fun onSuccess() {
-                    promise.resolve(null)
-                }
-
-                override fun onFailure(registrationError: PlaytimeException) {
-                    ErrorsUtil.reject(promise, ErrorsUtil.toPlaytimeException(registrationError))
-                }
-            })
-        } else {
-            ErrorsUtil.reject(promise, ErrorsUtil.getActivityIsNullError())
-        }
     }
 
     fun showCampaignDetails(campaignMap: ReadableMap?, promise: Promise) {

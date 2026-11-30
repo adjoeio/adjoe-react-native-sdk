@@ -91,12 +91,6 @@ RCT_EXPORT_MODULE(PlaytimeStudio)
   [_impl openChatbot:campaign resolve:resolve reject:reject];
 }
 
-- (void)resetRewardsConnect:(RCTPromiseResolveBlock)resolve
-                     reject:(RCTPromiseRejectBlock)reject
-{
-  [_impl resetRewardsConnect:resolve reject:reject];
-}
-
 - (void)executeCampaignImpression:(NSDictionary *)campaign
                    impressionType:(double)impressionType
                           resolve:(RCTPromiseResolveBlock)resolve
@@ -111,12 +105,6 @@ RCT_EXPORT_MODULE(PlaytimeStudio)
                         reject:(RCTPromiseRejectBlock)reject
 {
   [_impl executeOfferImpression:token appID:appID resolve:resolve reject:reject];
-}
-
-- (void)registerRewardsConnect:(RCTPromiseResolveBlock)resolve
-                        reject:(RCTPromiseRejectBlock)reject
-{
-  [_impl registerRewardsConnect:resolve reject:reject];
 }
 
 - (void)showCampaignDetails:(NSDictionary *)campaign
@@ -205,12 +193,6 @@ RCT_EXPORT_METHOD(openChatbot:(NSDictionary *)campaign
   [_impl openChatbot:campaign resolve:resolve reject:reject];
 }
 
-RCT_EXPORT_METHOD(resetRewardsConnect:(RCTPromiseResolveBlock)resolve
-                  reject:(RCTPromiseRejectBlock)reject)
-{
-  [_impl resetRewardsConnect:resolve reject:reject];
-}
-
 RCT_EXPORT_METHOD(executeCampaignImpression:(NSDictionary *)campaign
                   impressionType:(double)impressionType
                   resolve:(RCTPromiseResolveBlock)resolve
@@ -225,12 +207,6 @@ RCT_EXPORT_METHOD(executeOfferImpression:(NSString *)token
                   reject:(RCTPromiseRejectBlock)reject)
 {
   [_impl executeOfferImpression:token appID:appID resolve:resolve reject:reject];
-}
-
-RCT_EXPORT_METHOD(registerRewardsConnect:(RCTPromiseResolveBlock)resolve
-                  reject:(RCTPromiseRejectBlock)reject)
-{
-  [_impl registerRewardsConnect:resolve reject:reject];
 }
 
 RCT_EXPORT_METHOD(showCampaignDetails:(NSDictionary *)campaign

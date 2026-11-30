@@ -6,17 +6,19 @@ The unauthorized redistribution of any or all parts of this project is strictly 
 
 To integrate the adjoe React Native module into your React Native project, follow these steps:
 
-1. Open your project's `package.json` file.
-
-2. Add the adjoe as a dependency under the `dependencies` section. You can change the version number to the desired version of adjoe SDK you want to integrate.
-
-```yaml
-dependencies: {
-  "react-native-adjoe-sdk": "https://github.com/adjoeio/adjoe-react-native-sdk#v5.1.5"
-}
+1. Install the package from npm. You can add `@v5.1.5` to install a specific version of the adjoe SDK.
 
 ```
-3. Open your `build.gradle` file in android folder and add the following section:
+npm install @adjoe/react-native-adjoe-sdk
+```
+
+Import the SDK from the package:
+
+```js
+import Playtime from '@adjoe/react-native-adjoe-sdk';
+```
+
+2. Open your `build.gradle` file in android folder and add the following section:
 
 ```yaml
 allprojects {
@@ -28,7 +30,7 @@ allprojects {
 }
 ```
 
-4. Run the following command:
+3. For iOS, install the pods:
 ```
-npm install
+cd ios && pod install
 ```
