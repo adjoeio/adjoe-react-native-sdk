@@ -6,7 +6,7 @@ The unauthorized redistribution of any or all parts of this project is strictly 
 
 To integrate the adjoe React Native module into your React Native project, follow these steps:
 
-1. Install the package from npm. You can add `@v5.1.5` to install a specific version of the adjoe SDK.
+1. Install the package from npm. You can add `@v5.1.6` to install a specific version of the adjoe SDK.
 
 ```
 npm install @adjoe/react-native-adjoe-sdk
